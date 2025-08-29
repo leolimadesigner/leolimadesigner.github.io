@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chácara Lima - Lazer e Eventos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <style>
+        /* Efeito de rolagem suave */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            transition: font-size 0.2s;
+        }
+        .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Adiciona uma margem no topo ao rolar para uma seção, compensando a altura do header */
+        #comodidades {
+            scroll-margin-top: 5.5rem;
+        }
+        #contato {
+            scroll-margin-top: 5.5rem;
+        }
+        #localizacao {
+            scroll-margin-top: 5.5rem;
+        }
+        
+        /* Cor azul personalizada */
+        .bg-custom-blue {
+            background-color: #0085FF;
+        }
+
+        /* Estilos do Carrossel */
+        .carousel-item {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+        .carousel-item.active {
+            opacity: 1;
+        }
+        
+        /* Estilos para dias indisponíveis no calendário */
+        .flatpickr-day.flatpickr-disabled {
+            text-decoration: line-through;
+            opacity: 0.6;
+            cursor: not-allowed !important;
+            background: transparent !important;
+            color: #6c757d !important;
+            border-color: #dee2e6 !important;
+        }
+        
+        /* Animações e Efeitos Visuais */
+        .cta-button {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .comodidade-item {
+            transition: transform 0.3s ease;
+        }
+        .comodidade-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            transform: translateY(20px);
+        }
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Estilos de Acessibilidade (Alto Contraste) */
+        .high-contrast, .high-contrast body {
+            background-color: #000 !important;
+            color: #fff !important;
+        }
+        .high-contrast header, .high-contrast footer, .high-contrast section, .high-contrast div, .high-contrast a, .high-contrast button, .high-contrast input, .high-contrast textarea, .high-contrast h1, .high-contrast h2, .high-contrast h3, .high-contrast h4, .high-contrast p, .high-contrast span, .high-contrast label {
+             background-color: transparent !important;
+             color: #fff !important;
+             border-color: #fff !important;
+        }
+        .high-contrast .bg-blue-100, .high-contrast .bg-blue-50, .high-contrast .bg-white {
+            background-color: #111 !important;
+        }
+        .high-contrast img, .high-contrast svg {
+            filter: invert(1) hue-rotate(180deg);
+        }
+        .high-contrast #contato svg,
+        .high-contrast #whatsappButton svg,
+        .high-contrast .fixed a svg {
+            filter: none;
+        }
+        .high-contrast .text-blue-800, .high-contrast .text-blue-700, .high-contrast .text-blue-600 {
+             color: #fff !important;
+        }
+        .high-contrast a.bg-white,
+        .high-contrast #whatsappButton {
+            background-color: #fff !important;
+            color: #000 !important;
+        }
+        /* CORREÇÃO: Garante que o texto dentro do botão de WhatsApp seja preto */
+        .high-contrast #whatsappButton span {
+            color: #000 !important;
+        }
+        .high-contrast .bg-custom-blue, .high-contrast .bg-blue-800 {
+            background-color: #000 !important;
+            border-bottom: 1px solid #fff;
+        }
+        .high-contrast .fixed button {
+            background-color: #fff !important;
+            color: #000 !important;
+        }
+        
+        /* Correções para o Flatpickr em Alto Contraste */
+        .high-contrast .flatpickr-calendar {
+            background-color: #1a1a1a !important;
+            border: 1px solid #fff !important;
+        }
+        .high-contrast .flatpickr-month, .high-contrast .flatpickr-weekdays, .high-contrast .numInput, .high-contrast .arrowUp, .high-contrast .arrowDown {
+            color: #fff !important;
+        }
+        .high-contrast .flatpickr-weekday {
+            color: #ccc !important;
+        }
+        .high-contrast .flatpickr-day {
+            color: #fff !important;
+        }
+        .high-contrast .flatpickr-day:hover {
+            background-color: #333 !important;
+        }
+        .high-contrast .flatpickr-day.selected, .high-contrast .flatpickr-day.startRange, .high-contrast .flatpickr-day.endRange {
+            background-color: #0085FF !important;
+            border-color: #0085FF !important;
+            color: #fff !important;
+        }
+        .high-contrast .flatpickr-day.today {
+            border-color: #fff !important;
+        }
+        .high-contrast .flatpickr-day.flatpickr-disabled {
+            color: #555 !important;
+            text-decoration: line-through;
+        }
+
+        /* Correções para Formulários em Alto Contraste */
+        .high-contrast input[type="text"],
+        .high-contrast input[type="tel"] {
+            background-color: #222 !important;
+            border-color: #fff !important;
+            color: #fff !important;
+        }
+        .high-contrast input::placeholder {
+            color: #aaa !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 text-base">
+
+    <!-- Cabeçalho -->
+    <header class="bg-custom-blue shadow-lg sticky top-0 z-40">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="#">
+                <img src="logo.png" alt="Logo Chácara Lima" class="h-16 w-auto">
+            </a>
+            <!-- Menu para Desktop -->
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#comodidades" class="text-white hover:text-gray-200 transition-colors">Comodidades</a>
+                <a href="fotos.html" class="text-white hover:text-gray-200 transition-colors">Fotos</a>
+                <a href="#localizacao" class="text-white hover:text-gray-200 transition-colors">Localização</a>
+                <a href="#contato" class="text-white hover:text-gray-200 transition-colors">Contato</a>
+                <a href="#contato" class="bg-white text-blue-600 px-4 py-2 rounded-lg hover:bg-gray-200 transition-all duration-300 font-semibold cta-button">Reservar Agora</a>
+            </div>
+            <!-- Botão do Menu Mobile -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Menu Mobile (escondido por padrão) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-custom-blue">
+            <a href="#comodidades" class="block text-white text-center py-3 hover:bg-blue-800 transition-colors">Comodidades</a>
+            <a href="fotos.html" class="block text-white text-center py-3 hover:bg-blue-800 transition-colors">Fotos</a>
+            <a href="#localizacao" class="block text-white text-center py-3 hover:bg-blue-800 transition-colors">Localização</a>
+            <a href="#contato" class="block text-white text-center py-3 hover:bg-blue-800 transition-colors">Contato</a>
+            <a href="#contato" class="block bg-white text-blue-600 mx-4 my-3 px-4 py-2 rounded-lg hover:bg-gray-200 transition-all duration-300 font-semibold text-center cta-button">Reservar Agora</a>
+        </div>
+    </header>
+
+    <!-- Seção Principal (Hero) com Carrossel -->
+    <main>
+        <section class="relative h-[60vh] md:h-[80vh] overflow-hidden" id="carousel-container">
+            <!-- Slides do Carrossel -->
+            <div class="carousel-item active" style="background-image: url('imagem1.jpg');"></div>
+            <div class="carousel-item" style="background-image: url('imagem2.jpg');"></div>
+            <div class="carousel-item" style="background-image: url('imagem3.jpg');"></div>
+
+            <!-- Botões de Navegação do Carrossel -->
+            <button id="prev-button" class="absolute top-1/2 left-4 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full hover:bg-opacity-75 transition-opacity z-10">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+            <button id="next-button" class="absolute top-1/2 right-4 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full hover:bg-opacity-75 transition-opacity z-10">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+        </section>
+
+        <!-- Seção Comodidades -->
+        <section id="comodidades" class="py-20 bg-white">
+            <div class="container mx-auto px-6 animate-on-scroll">
+                <h3 class="text-4xl font-bold text-center mb-12 text-blue-800">Lazer, diversão e descanso!</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8 text-center">
+                    <div class="flex flex-col items-center comodidade-item">
+                        <div class="bg-blue-100 p-4 rounded-full mb-3"><svg class="w-8 h-8 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg></div><span class="font-semibold">2 Quartos</span>
+                    </div>
+                    <div class="flex flex-col items-center comodidade-item">
+                         <div class="bg-blue-100 p-4 rounded-full mb-3"><svg class="w-8 h-8 text-blue-700" stroke="currentColor" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-4a6 6 0 100-12 6 6 0 000 12z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2 12h4m12 0h4M12 2v4m0 12v4"></path></svg></div><span class="font-semibold">Piscina</span>
+                    </div>
+                    <div class="flex flex-col items-center comodidade-item">
+                        <div class="bg-blue-100 p-4 rounded-full mb-3">
+                           <svg xmlns="http://www.w3.org/2000/svg" 
+                                class="w-8 h-8 text-blue-700" 
+                                viewBox="0 0 24 24" fill="none" 
+                                stroke="currentColor" stroke-width="2" 
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <!-- Garfo -->
+                                <path d="M5 2v5c0 1.1.9 2 2 2s2-.9 2-2V2" />
+                                <path d="M5 7h4" />
+                                <path d="M7 9v13" />
+                                <!-- Faca -->
+                                <!-- Cabo -->
+                                <path d="M15 15v7h2v-7z" />
+                                <!-- Lâmina -->
+                                <path d="M16 2c0 3-1.5 5-1.5 8v5h3V2h-1.5z" />
+                           </svg>
+                        </div>
+                        <span class="font-semibold">Área Gourmet</span>
+                    </div>
+                    <div class="flex flex-col items-center comodidade-item">
+                         <div class="bg-blue-100 p-4 rounded-full mb-3"><svg class="w-8 h-8 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071a10 10 0 0114.142 0M1.393 9.393a15 15 0 0121.214 0"></path></svg></div><span class="font-semibold">Wi-Fi</span>
+                    </div>
+                    <div class="flex flex-col items-center comodidade-item">
+                        <div class="bg-blue-100 p-4 rounded-full mb-3">
+                            <svg class="w-8 h-8 text-blue-700" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="0.8" fill="none"/>
+                                <text x="12" y="12" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="7" fill="currentColor" font-weight="700">8</text>
+                            </svg>
+                        </div>
+                        <span class="font-semibold">Sinuca</span>
+                    </div>
+                    <div class="flex flex-col items-center comodidade-item">
+                         <div class="bg-blue-100 p-4 rounded-full mb-3"><svg class="w-8 h-8 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"></path></svg></div><span class="font-semibold">Parquinho</span>
+                    </div>
+                    <div class="flex flex-col items-center comodidade-item">
+                         <div class="bg-blue-100 p-4 rounded-full mb-3"><svg class="w-8 h-8 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.8,12A9.8,9.8,0,1,1,12,2.2,9.8,9.8,0,0,1,21.8,12Z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.5,9C5,12.5,9.5,14.5,12,14.5S19,12.5,21.5,9"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15,2.5C12.5,5,10.5,9.5,10.5,12S12.5,19,15,21.5"></path></svg></div><span class="font-semibold">Quadra de Vôlei</span>
+                    </div>
+                    <div class="flex flex-col items-center comodidade-item">
+                         <div class="bg-blue-100 p-4 rounded-full mb-3"><svg class="w-8 h-8 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg></div><span class="font-semibold">Salão de Festas</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Contato e Reserva -->
+        <section id="contato" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6 animate-on-scroll">
+                <div class="lg:flex bg-white rounded-lg shadow-xl overflow-hidden">
+                    <!-- Formulário -->
+                    <div class="lg:w-1/2 p-8 md:p-12">
+                        <h3 class="text-3xl font-bold mb-6 text-blue-800">Reserve sua data</h3>
+                        <div id="reservationForm">
+                            <div class="mb-4">
+                                <label for="name" class="block text-gray-600 mb-2">Nome</label>
+                                <input type="text" id="name" name="name" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Digite seu nome">
+                            </div>
+                            <div class="mb-4">
+                                <label for="phone" class="block text-gray-600 mb-2">Telefone / WhatsApp</label>
+                                <input type="tel" id="phone" name="phone" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="(XX) XXXXX-XXXX" maxlength="15">
+                            </div>
+                             <div class="mb-4">
+                                <label for="dates" class="block text-gray-600 mb-2">Datas de Interesse</label>
+                                <input type="text" id="dates" name="dates" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Selecione o(s) dia(s)">
+                            </div>
+                            <button type="button" id="whatsappButton" class="w-full bg-blue-600 text-white p-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-300 flex items-center justify-center space-x-2 cta-button">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.77 3.06 1.23 4.79 1.23h.01c5.46 0 9.91-4.45 9.91-9.91s-4.45-9.91-9.91-9.91zM12.04 20.12c-1.48 0-2.93-.4-4.22-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.82-1.26-4.38 0-4.53 3.67-8.2 8.2-8.2s8.2 3.67 8.2 8.2-3.68 8.2-8.2 8.2zm4.52-6.19c-.25-.12-1.47-.72-1.7-.82s-.4-.12-.57.12c-.17.25-.64.82-.79.99s-.29.17-.54.06c-.25-.12-1.06-.39-2.02-1.25c-.75-.66-1.25-1.47-1.4-1.72s-.02-.38.11-.5c.12-.12.26-.32.39-.48s.17-.25.25-.42c.08-.17.04-.31-.02-.43s-.57-1.37-.78-1.86c-.2-.48-.4-.42-.57-.42s-.31-.01-.48-.01c-.17 0-.43.06-.66.31s-.89.87-.89 2.12c0 1.25.91 2.46 1.04 2.63s1.78 2.71 4.3 3.8c.6.26 1.08.42 1.45.54s.7.08 1.02-.04c.38-.15 1.47-.6 1.68-1.18s.21-1.09.15-1.18c-.06-.09-.2-.15-.43-.27z"/></svg>
+                                <span>Reservar pelo WhatsApp</span>
+                            </button>
+                            <div id="validation-message" class="mt-4 text-center text-red-600 font-semibold"></div>
+                        </div>
+                    </div>
+                    <!-- Calendário e Informações -->
+                    <div class="lg:w-1/2 p-8 md:p-12 bg-blue-50">
+                        <h4 class="text-2xl font-bold mb-4 text-blue-800">Disponibilidade</h4>
+                        <div id="calendar-container" class="mb-6">
+                            <div id="calendar-loading" class="p-3 rounded-lg">Carregando calendário...</div>
+                        </div>
+                        <h4 class="text-2xl font-bold mt-8 mb-4 text-blue-800">Fale Conosco</h4>
+                        <div class="space-y-4">
+                            <div class="flex items-center"><svg class="w-6 h-6 text-blue-700 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg><span>(87) 98104-5332</span></div>
+                            <div class="flex items-center"><svg class="w-6 h-6 text-blue-700 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>contatochacaralima@gmail.com</span></div>
+                            <div class="flex items-center"><svg class="w-6 h-6 text-blue-700 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Sítio Baraúnas, Granito-PE</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Localização -->
+        <section id="localizacao" class="py-20 bg-white">
+            <div class="container mx-auto px-6 animate-on-scroll">
+                <h3 class="text-4xl font-bold text-center mb-12 text-blue-800">Nossa localização</h3>
+                <div class="overflow-hidden rounded-lg shadow-xl">
+                    <iframe 
+                        src="https://maps.google.com/maps?q=-7.714833658311149,-39.634438667232374&z=15&output=embed" 
+                        width="100%" 
+                        height="450" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Botão Fixo do WhatsApp -->
+    <a href="https://wa.me/5587981045332?text=Olá!%20Tenho%20interesse%20em%20reservar%20a%20Chácara%20Lima." target="_blank" class="fixed bottom-4 right-4 z-50 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition-transform transform hover:scale-110" aria-label="Fale conosco pelo WhatsApp" title="Fale conosco pelo WhatsApp">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.77 3.06 1.23 4.79 1.23h.01c5.46 0 9.91-4.45 9.91-9.91s-4.45-9.91-9.91-9.91zM12.04 20.12c-1.48 0-2.93-.4-4.22-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.82-1.26-4.38 0-4.53 3.67-8.2 8.2-8.2s8.2 3.67 8.2 8.2-3.68 8.2-8.2 8.2zm4.52-6.19c-.25-.12-1.47-.72-1.7-.82s-.4-.12-.57.12c-.17.25-.64.82-.79.99s-.29.17-.54.06c-.25-.12-1.06-.39-2.02-1.25c-.75-.66-1.25-1.47-1.4-1.72s-.02-.38.11-.5c.12-.12.26-.32.39-.48s.17-.25.25-.42c.08-.17.04-.31-.02-.43s-.57-1.37-.78-1.86c-.2-.48-.4-.42-.57-.42s-.31-.01-.48-.01c-.17 0-.43.06-.66.31s-.89.87-.89 2.12c0 1.25.91 2.46 1.04 2.63s1.78 2.71 4.3 3.8c.6.26 1.08.42 1.45.54s.7.08 1.02-.04c.38-.15 1.47-.6 1.68-1.18s.21-1.09.15-1.18c-.06-.09-.2-.15-.43-.27z"/></svg>
+    </a>
+
+    <!-- Rodapé -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Chácara Lima. Todos os direitos reservados.</p>
+            <p class="text-sm text-gray-400 mt-2">Feito com ❤ para seus melhores momentos.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- CONFIGURAÇÃO DA AGENDA ---
+        const API_KEY = 'AIzaSyCPG_nPo2H0NATK8S5ouieXX-k8VOiZhMU';
+        const CALENDAR_ID = '44923ee8905c15adbe42967feaaff72fa37a2b25e1a518db30a23868afcb75cf@group.calendar.google.com';
+        
+        // --- LÓGICA DO CARROSSEL ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-item');
+        const slideCount = slides.length;
+        let carouselInterval;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) {
+                    slide.classList.add('active');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slideCount;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slideCount) % slideCount;
+            showSlide(currentSlide);
+        }
+
+        function startCarousel() {
+            stopCarousel(); // Evita múltiplos intervalos
+            carouselInterval = setInterval(nextSlide, 5000);
+        }
+
+        function stopCarousel() {
+            clearInterval(carouselInterval);
+        }
+
+        // --- LÓGICA DO CALENDÁRIO (FLATPICKR) ---
+        const Portuguese = {
+            weekdays: { shorthand: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'], longhand: ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'], },
+            months: { shorthand: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'], longhand: ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'], },
+            firstDayOfWeek: 0,
+            rangeSeparator: ' e ',
+        };
+        flatpickr.localize(Portuguese);
+
+        async function getGoogleCalendarEvents() {
+            const timeMin = new Date().toISOString();
+            const url = `https://www.googleapis.com/calendar/v3/calendars/${CALENDAR_ID}/events?key=${API_KEY}&timeMin=${timeMin}&singleEvents=true&orderBy=startTime`;
+            
+            try {
+                const response = await fetch(url);
+                const data = await response.json(); 
+
+                if (!response.ok) {
+                    const errorMessage = data.error?.message || response.statusText;
+                    throw new Error(`Erro na API do Google: ${errorMessage}`);
+                }
+                
+                return { success: true, events: data.items || [] };
+            } catch (error) {
+                console.error('Erro ao buscar eventos:', error);
+                document.getElementById('calendar-loading').innerHTML = `<div class="text-red-800 bg-red-100 p-3 rounded-lg text-sm"><strong>Erro ao carregar datas.</strong><br>${error.message}</div>`;
+                return { success: false, events: [] };
+            }
+        }
+
+        function processEventsForFlatpickr(events) {
+            let disabledRanges = [];
+            for (const event of events) {
+                if (!event.start || !event.end) continue;
+
+                const start = event.start.date || (event.start.dateTime ? event.start.dateTime.split('T')[0] : null);
+                let end = event.end.date || (event.end.dateTime ? event.end.dateTime.split('T')[0] : null);
+
+                if (start && end) {
+                    const endDate = new Date(end);
+                    endDate.setUTCDate(endDate.getUTCDate() - 1);
+                    
+                    disabledRanges.push({ 
+                        from: start, 
+                        to: endDate.toISOString().split('T')[0] 
+                    });
+                }
+            }
+            return disabledRanges;
+        }
+        
+        // --- ANIMAÇÃO DE SCROLL ---
+        const scrollElements = document.querySelectorAll(".animate-on-scroll");
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        scrollElements.forEach(el => observer.observe(el));
+
+        // --- INICIALIZAÇÃO QUANDO O DOCUMENTO ESTÁ PRONTO ---
+        document.addEventListener('DOMContentLoaded', async () => {
+            const carouselContainer = document.getElementById('carousel-container');
+            const prevButton = document.getElementById('prev-button');
+            const nextButton = document.getElementById('next-button');
+
+            // Inicia o carrossel
+            showSlide(currentSlide);
+            startCarousel(); 
+
+            // Adiciona listeners para os botões de avançar/voltar
+            nextButton.addEventListener('click', () => {
+                nextSlide();
+                startCarousel(); // Reinicia o temporizador após o clique manual
+            });
+
+            prevButton.addEventListener('click', () => {
+                prevSlide();
+                startCarousel(); // Reinicia o temporizador após o clique manual
+            });
+
+            // Adiciona listeners para pausar o carrossel com o mouse
+            carouselContainer.addEventListener('mouseenter', stopCarousel);
+            carouselContainer.addEventListener('mouseleave', startCarousel);
+
+            // --- LÓGICA DO MENU MOBILE ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Configura o calendário
+            const calendarLoadingEl = document.getElementById('calendar-loading');
+            const validationMessage = document.getElementById('validation-message');
+            const result = await getGoogleCalendarEvents();
+            
+            if (result.success) {
+                calendarLoadingEl.style.display = 'none'; 
+                const disabledDates = processEventsForFlatpickr(result.events);
+
+                const dayCreateFunction = function(dObj, dStr, fp, dayElem) {
+                    // A classe 'flatpickr-disabled' é adicionada automaticamente pela biblioteca.
+                    // Nós apenas adicionamos o 'title' com base nela.
+                    if (dayElem.classList.contains('flatpickr-disabled')) {
+                        dayElem.title = "Indisponível";
+                    } else {
+                        dayElem.title = "Disponível";
+                    }
+                };
+
+                // Opções comuns para ambos os calendários
+                const commonOptions = {
+                    locale: "pt",
+                    disable: disabledDates,
+                    minDate: "today",
+                    onDayCreate: dayCreateFunction
+                };
+
+                // Calendário de visualização
+                flatpickr("#calendar-container", {
+                    ...commonOptions,
+                    inline: true,
+                    appendTo: document.getElementById('calendar-container')
+                });
+
+                // Calendário de seleção de datas
+                flatpickr("#dates", { 
+                    ...commonOptions,
+                    mode: "multiple", 
+                    dateFormat: "d/m/Y",
+                    onChange: function(selectedDates, dateStr, instance) {
+                        // Limpa a mensagem de validação anterior
+                        validationMessage.textContent = '';
+                        
+                        // Limita a seleção a no máximo 3 dias
+                        if (selectedDates.length > 3) {
+                            validationMessage.textContent = 'Você pode selecionar no máximo 3 dias.';
+                            const limitedDates = selectedDates.slice(0, 3);
+                            instance.setDate(limitedDates, false);
+                            selectedDates = limitedDates; // Atualiza a variável local para a formatação correta
+                        }
+
+                        // Formatação personalizada da string de data
+                        if (selectedDates.length > 0) {
+                            selectedDates.sort((a, b) => a.getTime() - b.getTime());
+                            const formattedDates = selectedDates.map(date => instance.formatDate(date, "d/m/Y"));
+                            let customDateStr = "";
+                            if (formattedDates.length === 1) {
+                                customDateStr = formattedDates[0];
+                            } else if (formattedDates.length === 2) {
+                                customDateStr = formattedDates.join(" e ");
+                            } else { // Para 3 datas
+                                const last = formattedDates.pop();
+                                customDateStr = formattedDates.join(", ") + " e " + last;
+                            }
+                            instance.input.value = customDateStr;
+                        } else {
+                            instance.input.value = "";
+                        }
+
+
+                        // Itera sobre cada data selecionada pelo usuário para validar
+                        for (const selectedDate of selectedDates) {
+                            // Verifica se a data selecionada está dentro de algum intervalo desabilitado
+                            for (const disabledRange of disabledDates) {
+                                const from = flatpickr.parseDate(disabledRange.from, "Y-m-d");
+                                const to = flatpickr.parseDate(disabledRange.to, "Y-m-d");
+
+                                if (selectedDate >= from && selectedDate <= to) {
+                                    validationMessage.textContent = 'O período selecionado inclui datas indisponíveis.';
+                                    const validDates = selectedDates.filter(d => d.getTime() !== selectedDate.getTime());
+                                    instance.setDate(validDates, true);
+                                    return;
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // --- LÓGICA DA MÁSCARA DE TELEFONE ---
+            const phoneInput = document.getElementById('phone');
+            phoneInput.addEventListener('input', (e) => {
+                let input = e.target.value.replace(/\D/g, ''); // Remove non-numeric characters
+                input = input.substring(0, 11); // Limit length to 11 digits
+                let size = input.length;
+                let formattedInput = '';
+
+                if (size === 0) {
+                    // empty
+                } else if (size < 3) {
+                    formattedInput = '(' + input;
+                } else if (size < 8) {
+                    formattedInput = '(' + input.substring(0, 2) + ') ' + input.substring(2);
+                } else {
+                    formattedInput = '(' + input.substring(0, 2) + ') ' + input.substring(2, 7) + '-' + input.substring(7, 11);
+                }
+                e.target.value = formattedInput;
+            });
+        });
+
+        // --- LÓGICA DO WHATSAPP ---
+        document.getElementById('whatsappButton').addEventListener('click', function() {
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const dates = document.getElementById('dates').value;
+            const validationMessage = document.getElementById('validation-message');
+
+            if (validationMessage.textContent === 'Por favor, preencha todos os campos.') {
+                 validationMessage.textContent = '';
+            }
+           
+            if (!name || !phone || !dates) {
+                validationMessage.textContent = 'Por favor, preencha todos os campos.';
+                return;
+            }
+            if (validationMessage.textContent) {
+                return;
+            }
+
+            const whatsappNumber = '5587981045332';
+            const message = encodeURIComponent(`Olá! Tenho interesse em reservar a Chácara Lima.\n\n*Nome:* ${name}\n*Telefone:* ${phone}\n*Datas de Interesse:* ${dates}\n\nAguardo o contato. Obrigado!`);
+            window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
+        });
+    </script>
+
+</body>
+</html>
+
